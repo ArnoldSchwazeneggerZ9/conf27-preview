@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prévia Mobile (390×844) — CONF’27 Há Profecias!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1220;
+      color: #f5ead2;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 12px 32px;
+      gap: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #131e33;
+      border: 1px solid rgba(245, 234, 210, 0.16);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .toolbar-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f6b819;
+      padding: 0 6px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(245, 234, 210, 0.22);
+      background: transparent;
+      color: #f5ead2;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.is-active {
+      background: #f6b819;
+      color: #041b46;
+      border-color: #f6b819;
+    }
+    .btn:hover:not(.is-active) {
+      background: rgba(245, 234, 210, 0.1);
+    }
+    .phone-shell {
+      background: #1a2438;
+      padding: 12px;
+      border-radius: 42px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(245, 234, 210, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .notch {
+      width: 112px;
+      height: 22px;
+      background: #0b1220;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    iframe {
+      width: 390px;
+      height: 844px;
+      border: 0;
+      border-radius: 30px;
+      background: #041b46;
+      display: block;
+    }
+    .hint {
+      font-size: 12px;
+      color: #b7c6e0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span class="toolbar-label">CONF’27 Mobile</span>
+    <button class="btn is-active" type="button" data-w="390" data-h="844">iPhone (390×844)</button>
+    <button class="btn" type="button" data-w="360" data-h="800">Android (360×800)</button>
+    <button class="btn" type="button" data-w="430" data-h="932">iPhone Plus (430×932)</button>
+    <a class="btn" href="./index.html">Abrir Desktop</a>
+  </div>
+
+  <div class="phone-shell">
+    <div class="notch" aria-hidden="true"></div>
+    <iframe id="preview-frame" src="./index.html" title="Prévia mobile da landing page CONF’27"></iframe>
+  </div>
+
+  <div class="hint">Role e clique normalmente dentro da tela do celular acima.</div>
+
+  <script>
+    const frame = document.getElementById('preview-frame');
+    const buttons = document.querySelectorAll('button[data-w]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        frame.style.width = btn.dataset.w + 'px';
+        frame.style.height = btn.dataset.h + 'px';
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+  </script>
+</body>
+</html>
