@@ -1,7 +1,6 @@
 (() => {
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
   const dots = Array.from(document.querySelectorAll('.reel-dot'));
-  const captionEl = document.getElementById('reel-caption');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let activeIndex = 0;
@@ -17,10 +16,6 @@
       const selected = idx === activeIndex;
       dot.setAttribute('aria-selected', selected ? 'true' : 'false');
     });
-    const nextCaption = slides[activeIndex].getAttribute('data-label');
-    if (captionEl && nextCaption) {
-      captionEl.textContent = nextCaption;
-    }
   }
 
   function startAutoReel() {
